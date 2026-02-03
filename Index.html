@@ -1,0 +1,105 @@
+Html
+
+<!DOCTYPE html>
+
+<html lang="sr">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dan zaljubljenih</title>
+
+  <style>
+
+    body {margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff5f6d,#ffc371);font-family:Arial, sans-serif;overflow:hidden}
+
+    .card{background:white;padding:40px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.2);max-width:400px;position:relative;z-index:2}
+
+    h1{color:#ff3b5c;margin-bottom:20px}
+
+    p{font-size:18px;margin-bottom:30px}
+
+    button{font-size:18px;padding:12px 25px;border:none;border-radius:30px;cursor:pointer;margin:10px;transition:transform 0.2s ease}
+
+    .yes{background:#ff3b5c;color:white}
+
+    .no{background:#ddd;position:absolute}
+
+    .heart{font-size:40px;margin-bottom:15px;animation:pulse 1.5s infinite}
+
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+    .floating-heart{position:absolute;font-size:20px;animation:floatUp 6s linear infinite;opacity:0.8}
+
+    @keyframes floatUp{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+
+  </style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+
+</audio>
+
+<div class="card">
+
+  <div class="heart">❤️</div>
+
+  <h1>Dan zaljubljenih</h1>
+
+  <p>Ljubavčina Ana ❤️<br><br>Jel hoćeš da se družiš sa mnom za Dan zaljubljenih?</p>
+
+  <button class="yes" onclick="window.location.href='https://wa.me/?text=Da!%20Vidimo%20se%20za%20Dan%20zaljubljenih%20❤️'">Da 💕</button>
+
+  <button class="no" id="noBtn">Ne 🙈</button>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById('noBtn');
+
+noBtn.addEventListener('mouseover',()=>{
+
+  const x=Math.random()*(window.innerWidth-noBtn.offsetWidth);
+
+  const y=Math.random()*(window.innerHeight-noBtn.offsetHeight);
+
+  noBtn.style.left=x+'px';
+
+  noBtn.style.top=y+'px';
+
+});
+
+function createHeart(){
+
+  const heart=document.createElement('div');
+
+  heart.className='floating-heart';
+
+  heart.innerHTML='❤️';
+
+  heart.style.left=Math.random()*100+'vw';
+
+  heart.style.animationDuration=3+Math.random()*3+'s';
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+
+</html>
